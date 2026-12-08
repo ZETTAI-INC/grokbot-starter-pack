@@ -44,3 +44,5 @@ getting-started、docs-getting-started、shiryo-hajimete、gijiroku-getting-star
 
 ## 置き場に無かったもの
 gijiroku-tejun / gijiroku-tsukurikata（議事録）は、この箱の共有スキル置き場にファイルが無かった。秘書パックに足すなら、元の議事録ボットから取り出す。
+
+- design-rules-docs：元のキットのライセンスが分からないため、公開版から外した（2026-12-09）。

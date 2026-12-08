@@ -22,4 +22,4 @@ skills/ のうち、次のスキルは外部のオープンソースのスキル
 bot-deterministic-rules、site-ui-router、shiryo-tsukurikata、toiawase-mail-triage、meishi-kanri-orei、harness/ と bots/ の文書。
 
 ## 出典の確認が要るもの
-- design-rules-docs：「添付キット由来」と書かれているが、元のキットの作者とライセンスが分かっていない。公開する前に確認する。同梱のフォント（Noto Sans JP、OFL）は大きいので入れておらず、`scripts/fetch-upstream.sh` で取得する。
+- design-rules-docs：元のキットの作者とライセンスが分からないため、公開版には入れていない。
