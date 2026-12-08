@@ -1,0 +1,47 @@
+# パックとスキル、ボットとスキルの対応表
+# core は全ボットに入れる。ほかのパックは、そのボットの仕事に要るものだけ入れる。
+
+packs:
+  core:
+    description: 全ボット共通。承認・返し先・沈黙のルールと、日本語の書き方
+    skills: [bot-deterministic-rules, nihongo, yomiyasu-rules, anti-ai-tone-ja]
+  aio-geo:
+    description: AI検索（ChatGPT・Perplexity・Google AI Overview など）に会社やサービスが引用されるようにする
+    skills:
+      - aio-geo-full-audit
+      - aio-geo-crawler-llms
+      - aio-geo-schema-jsonld
+      - aio-geo-content-citation
+      - aio-geo-entity-authority
+      - aio-geo-citation-monitor
+      - aio-geo-gsc-analysis
+      - aio-geo-github-pr-ship
+  site-taisaku:
+    description: 今あるサイトの検索対策・表示速度・問い合わせの増やし方を点検する
+    skills: [web-quality-audit, cro-landing]
+  site-sakusei:
+    description: LP・会社サイトを作る、直す。全部入りは ZETTAI-INC/grokbot-skills
+    skills:
+      - site-ui-router
+      - impeccable
+      - taste-frontend
+      - storybrand-copy
+      - web-typography
+      - ai-ppoi-keshi
+      - design-review-live
+  shiryo:
+    description: 提案書・説明資料・報告資料を作る
+    skills: [shiryo-tsukurikata, design-rules-docs, diagram-design]
+  hisho:
+    description: 問い合わせメールの仕分けと下書き、名刺の管理とお礼メール
+    skills: [toiawase-mail-triage, meishi-kanri-orei]
+    builtin: [scheduling, inbox-cleanup, meetings]   # Grok Bot に最初から入っているもの。コピー不要
+
+bots:
+  shireitou:      { packs: [core] }
+  dr-eggbot:      { packs: [core], note: "ZETTAIが入れる。BOOTSTRAP.md と harness/ を使う" }
+  aio-geo:        { packs: [core, aio-geo] }
+  site-taisaku:   { packs: [core, site-taisaku], extra: [aio-geo-full-audit, aio-geo-gsc-analysis] }
+  site-sakusei:   { packs: [core, site-sakusei], extra: [cro-landing] }
+  shiryo:         { packs: [core, shiryo] }
+  hisho:          { packs: [core, hisho] }
